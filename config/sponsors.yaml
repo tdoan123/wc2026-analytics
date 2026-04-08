@@ -1,0 +1,37 @@
+sponsors:
+  - name: "Visa"
+    category: "Financial Services"
+    target_segments:
+      ["VIP_ticket", "Premium_ticket", "Gold_member", "Platinum_member"]
+    goals: ["contactless_adoption", "premium_dining", "high_value_transactions"]
+    preferred_venues: ["Granville_Street", "BC_Place"]
+    budget_tier: "high"
+
+  - name: "Coca-Cola"
+    category: "Beverage"
+    target_segments: ["all"]
+    goals: ["brand_visibility", "bar_activation", "fan_festival_presence"]
+    preferred_venues:
+      ["PNE_Fan_Festival", "Shipyards_Soccer_House", "Surrey_Fan_Zone"]
+    budget_tier: "high"
+
+  - name: "Adidas"
+    category: "Sportswear"
+    target_segments: ["Age_18-25", "Age_26-35", "merch_purchase"]
+    goals: ["merch_sales", "jersey_customization", "social_media_engagement"]
+    preferred_venues: ["BC_Place", "PNE_Fan_Festival"]
+    budget_tier: "high"
+
+  - name: "Air Canada"
+    category: "Airline"
+    target_segments: ["Fly_in", "Premium_ticket", "VIP_ticket"]
+    goals: ["lounge_experience", "flight_bookings", "premium_positioning"]
+    preferred_venues: ["BC_Place", "Granville_Street"]
+    budget_tier: "medium"
+
+  - name: "TransLink"
+    category: "Transit"
+    target_segments: ["SkyTrain", "Bus", "SeaBus"]
+    goals: ["ridership_increase", "wayfinding", "service_optimization"]
+    preferred_venues: ["all"]
+    budget_tier: "low"

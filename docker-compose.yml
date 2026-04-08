@@ -1,0 +1,14 @@
+services:
+  spark:
+    build: .
+    container_name: wc2026-analytics
+    volumes:
+      - .:/app
+      - ./output:/app/output
+    environment:
+      - PYTHONPATH=/app
+      - SPARK_LOCAL_IP=127.0.0.1
+    ports:
+      - "8080:8080"
+    stdin_open: true
+    tty: true

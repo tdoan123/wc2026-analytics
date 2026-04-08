@@ -1,0 +1,184 @@
+pipeline:
+  mode: "simulation" # "simulation" (user inputs results) or "live" (pull from GitHub when tournament starts)
+  match_data_url: "https://raw.githubusercontent.com/openfootball/worldcup.json/master/2026/worldcup.json"
+  vancouver_venue: "BC Place"
+
+data_generation:
+  num_fans: 5000
+  num_tickets: 20000
+  num_venue_visits: 30000
+  num_transit_records: 15000
+  num_spending_records: 25000
+  random_seed: 42
+
+paths:
+  raw: "data/raw"
+  bronze: "output/bronze"
+  silver: "output/silver"
+  gold: "output/gold"
+  analytics: "output/analytics"
+  reports: "output/reports"
+  dashboard: "output/dashboard_data"
+  sql: "output/sql"
+
+apriori:
+  min_support: 0.05
+  min_confidence: 0.6
+  min_lift: 1.2
+  max_rules: 50
+
+vancouver_matches:
+  - match_id: "VAN01"
+    date: "2026-06-13"
+    time: "21:00"
+    home_team: "Australia"
+    away_team: "TBD"
+    stage: "Group Stage"
+    group: "D"
+  - match_id: "VAN02"
+    date: "2026-06-17"
+    time: "15:00"
+    home_team: "Canada"
+    away_team: "Qatar"
+    stage: "Group Stage"
+    group: "B"
+  - match_id: "VAN03"
+    date: "2026-06-18"
+    time: "18:00"
+    home_team: "New Zealand"
+    away_team: "Egypt"
+    stage: "Group Stage"
+    group: "G"
+  - match_id: "VAN04"
+    date: "2026-06-22"
+    time: "12:00"
+    home_team: "Canada"
+    away_team: "Switzerland"
+    stage: "Group Stage"
+    group: "B"
+  - match_id: "VAN05"
+    date: "2026-06-23"
+    time: "20:00"
+    home_team: "New Zealand"
+    away_team: "Belgium"
+    stage: "Group Stage"
+    group: "G"
+  - match_id: "VAN06"
+    date: "2026-07-02"
+    time: "20:00"
+    home_team: "TBD"
+    away_team: "TBD"
+    stage: "Round of 32"
+  - match_id: "VAN07"
+    date: "2026-07-07"
+    time: "13:00"
+    home_team: "TBD"
+    away_team: "TBD"
+    stage: "Round of 16"
+
+scenarios:
+  canada_advances:
+    VAN01: { home: 2, away: 1 }
+    VAN02: { home: 2, away: 1 }
+    VAN03: { home: 1, away: 2 }
+    VAN04: { home: 1, away: 1 }
+    VAN05: { home: 0, away: 3 }
+    VAN06: { home: 2, away: 0 }
+    VAN07: { home: 1, away: 0 }
+  canada_eliminated:
+    VAN01: { home: 1, away: 0 }
+    VAN02: { home: 0, away: 2 }
+    VAN03: { home: 2, away: 2 }
+    VAN04: { home: 0, away: 3 }
+    VAN05: { home: 1, away: 1 }
+    VAN06: { home: 1, away: 2 }
+    VAN07: { home: 0, away: 1 }
+  all_favorites_win:
+    VAN01: { home: 2, away: 0 }
+    VAN02: { home: 1, away: 0 }
+    VAN03: { home: 0, away: 1 }
+    VAN04: { home: 0, away: 2 }
+    VAN05: { home: 0, away: 2 }
+    VAN06: { home: 1, away: 0 }
+    VAN07: { home: 2, away: 1 }
+
+venues:
+  - id: "BC_Place"
+    name: "BC Place"
+    area: "Downtown Vancouver"
+    capacity: 54500
+    nearby_transit: "Stadium-Chinatown SkyTrain"
+  - id: "PNE_Fan_Festival"
+    name: "FIFA Fan Festival at PNE Amphitheatre"
+    area: "East Vancouver"
+    capacity: 15000
+    nearby_transit: "Hastings Park / Renfrew SkyTrain"
+  - id: "Shipyards_Soccer_House"
+    name: "Canada Soccer House at The Shipyards"
+    area: "North Vancouver"
+    capacity: 5000
+    nearby_transit: "Lonsdale Quay SeaBus"
+  - id: "Granville_Street"
+    name: "Granville Street Pedestrian Zone"
+    area: "Downtown Vancouver"
+    capacity: 20000
+    nearby_transit: "Granville SkyTrain"
+  - id: "Surrey_Fan_Zone"
+    name: "Surrey Soccer Fan Zones"
+    area: "Surrey"
+    capacity: 8000
+    nearby_transit: "Surrey Central SkyTrain"
+  - id: "Science_World"
+    name: "FIFA Exhibit at Science World"
+    area: "Downtown Vancouver"
+    capacity: 3000
+    nearby_transit: "Main Street-Science World SkyTrain"
+  - id: "UBC_Training"
+    name: "Canada Training Facility at UBC"
+    area: "West Vancouver / UBC"
+    capacity: 1000
+    nearby_transit: "Bus 99 B-Line / Bus 25"
+
+team_base_camps:
+  - team: "Canada"
+    training_facility: "National Soccer Development Centre, UBC"
+    hotel: "The Westin Bayshore Vancouver"
+    base_city: "Vancouver"
+    travel_type: "Local"
+    travel_time_to_bc_place: "25 min by transit"
+  - team: "Qatar"
+    training_facility: "Westmont College, Santa Barbara, CA"
+    hotel: "Courtyard by Marriott Goleta"
+    base_city: "Santa Barbara"
+    travel_type: "Fly_in"
+    travel_time_to_bc_place: "2.5hr flight"
+  - team: "Australia"
+    training_facility: "Oakland Roots facility, Alameda, CA"
+    hotel: "TBA"
+    base_city: "Bay Area"
+    travel_type: "Fly_in"
+    travel_time_to_bc_place: "2hr flight"
+  - team: "New Zealand"
+    training_facility: "TBA"
+    hotel: "TBA"
+    base_city: "TBA"
+    travel_type: "Fly_in"
+    travel_time_to_bc_place: "TBA"
+  - team: "Egypt"
+    training_facility: "TBA"
+    hotel: "TBA"
+    base_city: "TBA"
+    travel_type: "Fly_in"
+    travel_time_to_bc_place: "TBA"
+  - team: "Switzerland"
+    training_facility: "San Diego Jewish Academy"
+    hotel: "Fairmont Grand Del Mar"
+    base_city: "San Diego"
+    travel_type: "Fly_in"
+    travel_time_to_bc_place: "3hr flight"
+  - team: "Belgium"
+    training_facility: "Seattle Sounders FC Performance Center, Renton, WA"
+    hotel: "Hyatt Regency Lake Washington"
+    base_city: "Seattle"
+    travel_type: "Drive_in"
+    travel_time_to_bc_place: "2.5hr drive or 1hr flight"
